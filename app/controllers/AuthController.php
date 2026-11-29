@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ .'/../models/User.php';
-require_once __DIR__ .'/../core/Session.php';
+require_once __DIR__ . '/../models/User.php';
+require_once __DIR__ . '/../core/Session.php';
 
 #require_once __DIR__ . '/../models/User.php';
 
@@ -98,12 +98,13 @@ public function login()
         return;
     }
 
-    session_start();
+    Session::start();
+
     session_regenerate_id(true);
 
     Session::set('user_id', $user['user_id']);
     Session::set('username', $user['user_name']);
-    Session::set('full_name', $user['full_Name']);
+    Session::set('full_name', $user['full_name']);
     Session::set('email', $user['email']);
     Session::set('role', $user['role']);
 

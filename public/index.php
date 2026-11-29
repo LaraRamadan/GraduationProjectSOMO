@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../app/controllers/AuthController.php';
 require_once __DIR__ . '/../app/middleware/AuthMiddleware.php';
+require_once __DIR__ . '/../app/core/Session.php';
 
 $action = $_GET['action'] ?? 'home';
 
@@ -16,6 +17,7 @@ if ($action === 'register' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $authController->register();
     exit;
 }
+
 if ($action === 'login' && $_SERVER['REQUEST_METHOD'] === 'GET') {
     $authController->showLogin();
     exit;
@@ -25,17 +27,16 @@ if ($action === 'login' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $authController->login();
     exit;
 }
+
 if ($action === 'dashboard') {
     AuthMiddleware::handle();
 
-    echo 'Welcome, ' .
-        htmlspecialchars(Session::get('full_name'));
+    $fullName = Session::get('full_name');
+    $role = Session::get('role');
 
+    echo 'Welcome, ' . htmlspecialchars((string) $fullName);
     echo '<br>';
-
-    echo 'Your role is: ' .
-        htmlspecialchars(Session::get('role'));
-
+    echo 'Your role is: ' . htmlspecialchars((string) $role);
     echo '<br><br>';
 
     echo '<a href="/SOMO/public/index.php?action=logout">
@@ -45,23 +46,13 @@ if ($action === 'dashboard') {
     exit;
 }
 
-// if ($action === 'logout') {
-//     session_start();
-
-//     $_SESSION = [];
-//     session_destroy();
-
-//     header('Location: /SOMO/public/index.php?action=login');
-//     exit;
-// }
 if ($action === 'logout') {
-    require_once __DIR__ . '/../app/core/Session.php';
-
     Session::destroy();
 
     header('Location: /SOMO/public/index.php?action=login');
     exit;
 }
 
-echo "Somo project is working!";
+header('Location: /SOMO/public/index.php?action=login');
+exit;
 ?>
