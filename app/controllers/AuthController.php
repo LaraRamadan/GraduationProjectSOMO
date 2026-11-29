@@ -1,14 +1,14 @@
 <?php
-require_once __DIR__ . '/../models/User.php';
-require_once __DIR__ . '/../core/Session.php';
+require_once _DIR_ . '/../models/User.php';
+require_once _DIR_ . '/../core/Session.php';
 
-#require_once __DIR__ . '/../models/User.php';
+#require_once _DIR_ . '/../models/User.php';
 
 class AuthController
 {
     public function showRegister()
     {
-        require_once __DIR__ . '/../views/auth/register.php';
+        require_once _DIR_ . '/../views/auth/register.php';
     }
 
     public function register()
@@ -67,7 +67,7 @@ class AuthController
     }
     public function showLogin()
 {
-    require_once __DIR__ . '/../views/auth/login.php';
+    require_once _DIR_ . '/../views/auth/login.php';
 }
 
 public function login()
