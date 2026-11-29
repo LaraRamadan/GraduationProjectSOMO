@@ -12,7 +12,7 @@
     <!-- Google Font Cairo -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/SOMO/public/css/style.css">
 </head>
 
 <body class="secretary-dashboard-page">
@@ -453,7 +453,7 @@
 
     <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/main.js"></script>
+    <script src="/SOMO/public/js/main.js"></script>
 </body>
 
 </html>
