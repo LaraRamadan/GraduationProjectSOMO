@@ -30,7 +30,7 @@ class AuthController
 
         $allowedRoles = ['patient', 'doctor', 'secretary'];
         $role = in_array($roleInput, $allowedRoles, true) ? $roleInput : 'patient';
-        var_dump($_POST['role'], $role); exit;
+       
         if (
             $fullName === '' ||
             $nationalId === '' ||
